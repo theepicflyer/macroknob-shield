@@ -32,12 +32,32 @@ MacroKnob, and [`lily58`](https://github.com/theepicflyer/lily58) for the halves
 |---|---|---|
 | MacroKnob (dongle, central) | `macroknob-nice_nano_v2` | this branch |
 | Lily58 left — dongled | `splitkb_aurora_lily58_left_dongled` | `lily58` |
-| Lily58 right — either setup | `splitkb_aurora_lily58_right-nice_nano_v2` | `lily58` |
-| Lily58 left — standalone, no dongle | `splitkb_aurora_lily58_left-nice_nano_v2` | `lily58` |
+| Lily58 right — dongled | `splitkb_aurora_lily58_right_peripheral` | `lily58` |
 
-The right half is always a peripheral, so the same artifact serves both the
-dongled and the standalone keyboard. Only the left half differs: dongled builds
-with `CONFIG_ZMK_SPLIT_ROLE_CENTRAL=n`, standalone builds as central.
+`settings_reset` (from either repo) clears stored pairings. Flash it to the
+dongle **and** both halves before switching a keyboard to or from the dongle,
+or before moving halves to a different dongle; old bonds survive a reflash.
+
+The standalone (no dongle) targets are listed in the `lily58` README.
+
+### Pairing a dongle to its halves
+
+On first boot a dongle bonds to the first Lily58 halves it hears, and the halves
+bond to the first central they hear. With two dongled Lily58s nearby, set up one
+keyboard at a time: keep the other keyboard's halves and dongle switched off
+until the first set has paired and typed.
+
+### Getting the firmware
+
+Pushing a `v*` tag on this branch builds the dongle and publishes a Release with
+the `.uf2` files attached. Actions artifacts expire after 90 days; Release
+assets do not.
+
+```bash
+git tag lily58-dongle-v1.0.0 && git push origin lily58-dongle-v1.0.0
+```
+
+The tag must start with `v` or `lily58-dongle-v` to publish.
 
 Because the dongle is the central, **this branch's keymap is the one that's
 live** whenever the dongle is in use. The keymap in `lily58` only takes effect
